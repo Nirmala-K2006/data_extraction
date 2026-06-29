@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Text Extractor</title>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+</head>
+<body>
+    <h1>Upload and Extract Document Text</h1>
+    <p>This tool allows you to upload various document types and extract text from them using optical character recognition (OCR) for images and direct parsing for text-based files. Extracted text can then be downloaded as an Excel file for easy analysis or sharing.</p>
+    
+    <div class="info-section">
+        <h2>How It Works</h2>
+        <ul>
+            <li><strong>Supported Formats:</strong> PDF, DOCX, TXT, JPG, PNG, JPEG. You can upload multiple files at once.</li>
+            <li><strong>Text Extraction:</strong> For images (JPG, PNG, JPEG), OCR technology is used to recognize and extract text. For PDFs, DOCX, and TXT files, text is parsed directly.</li>
+            <li><strong>Output:</strong> Extracted text is displayed below. Click "Download as Excel" to save the results in a spreadsheet format.</li>
+            <li><strong>Privacy:</strong> Files are processed locally in your browser; no data is uploaded to external servers.</li>
+            
+        </ul>
+    </div>
+    
+    <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.jpg,.png,.jpeg" multiple>
+    <button id="extractBtn">Extract Text</button>
+    <div id="textDisplay" class="loading">Select a file and click "Extract Text" to begin.</div>
+    <button id="downloadBtn">Download as Excel</button>
+    <script src="script.js"></script>
+</body>
+</html>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #00838F;
+        }
+        h1 {
+            text-align: center;
+            color: #1b3854;
+        }
+        p {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        #fileInput {
+            display: block;
+            margin: 20px auto;
+            padding: 10px;
+            border: 2px dashed #3498db;
+            border-radius: 5px;
+            background-color: #ecf0f1;
+            cursor: pointer;
+        }
+        #fileInput:hover {
+            background-color: #d5dbdb;
+        }
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #downloadBtn {
+            display: none;
+            background-color: #27ae60;
+        }
+        #downloadBtn:hover {
+            background-color: #229954;
+        }
+        #textDisplay {
+            white-space: pre-wrap;
+            border: 1px solid #bdc3c7;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .loading {
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .info-section {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .info-section h2 {
+            color: #1b3854;
+            margin-top: 0;
+        }
+        .info-section ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .info-section li {
+            margin-bottom: 5px;
+        }
+    </style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.14.305/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4.0.2/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
